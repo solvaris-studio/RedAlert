@@ -1,69 +1,42 @@
-# 🚨 Tzafir (צפיר) | Real-time Home Front Command alert monitoring
+<h1 align="center">Tzafir (צפיר)</h1>
 
-> Roadmap: [ROADMAP.md](ROADMAP.md)
+<p align="center"><b>Home Front Command alerts on a live map, in 14 languages.</b><br>Free, open source, and it runs on your own computer.</p>
 
-<div align="center">
+<p align="center">
+  <a href="https://solvaris-studio.github.io/RedAlert/"><img src="https://img.shields.io/badge/Try-the_demo-E5383B?style=for-the-badge" alt="Try the demo"></a>
+</p>
 
-**Real-time alert monitoring with an interactive map**
-*(formerly "Israel Alert Map" / israel-alert-map: same project, new branding)*
+<p align="center">
+  <a href="https://github.com/solvaris-studio/RedAlert/actions/workflows/test.yml"><img src="https://github.com/solvaris-studio/RedAlert/actions/workflows/test.yml/badge.svg?branch=main" alt="Tests"></a>
+  <img src="https://img.shields.io/badge/Node.js-18%2B-green?logo=node.js" alt="Node.js 18 or newer">
+  <img src="https://img.shields.io/badge/dependencies-none-blue" alt="No dependencies">
+  <img src="https://img.shields.io/badge/languages-14-orange" alt="14 languages">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-yellow" alt="MIT license"></a>
+</p>
 
-English · [עברית](README.he.md)
+<p align="center"><b>English</b> · <a href="README.he.md">עברית</a> · <a href="docs/readme/README.ar.md">العربية</a> · <a href="docs/readme/README.ru.md">Русский</a> · <a href="docs/readme/README.uk.md">Українська</a> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.ro.md">Română</a> · <a href="docs/readme/README.hi.md">हिन्दी</a> · <a href="docs/readme/README.th.md">ไทย</a> · <a href="docs/readme/README.tl.md">Filipino</a> · <a href="docs/readme/README.zh-CN.md">简体中文</a></p>
 
-[![Node.js](https://img.shields.io/badge/Node.js-18%2B-green?logo=node.js)](https://nodejs.org/)
-[![Zero Dependencies](https://img.shields.io/badge/Core_Dependencies-Zero-blue)]()
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker)](Dockerfile)
-[![PWA](https://img.shields.io/badge/PWA-Installable-5A0FC8)]()
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](.github/CONTRIBUTING.md)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/solvaris1)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-Support-FFDD00?logo=buymeacoffee&logoColor=000)](https://buymeacoffee.com/solvaris)
-[![Patreon](https://img.shields.io/badge/Patreon-Support-FF424D?logo=patreon&logoColor=white)](https://www.patreon.com/c/Solvaris)
+<p align="center"><img src="docs/screenshot.jpg" width="800" alt="Tzafir's main screen: the alert map"></p>
 
-**🌐 [Demo: solvaris-studio.github.io/RedAlert](https://solvaris-studio.github.io/RedAlert/)**
+> ⚠️ **For information only.** Tzafir does not replace the instructions of the Home Front Command. Always follow the official authorities.
+>
+> The demo shows **made-up alerts only** and never receives real ones; a bar at the top says so. For real alerts, run the server from an Israeli address (see [Quick start](#quick-start)).
 
-> ⚠️ **The demo shows made-up alerts only.** It is a static copy on GitHub Pages with no server, so it never receives real alerts; a permanent warning bar says so. For real alerts, run the server from an Israeli IP address (see [Deployment](#vercel-no-real-alerts)).
+## What it does
 
-</div>
+- **A live map** of active alerts, with history, a heat map and a satellite view.
+- **What to do now:** the time to reach shelter in each place, a countdown, and the protection instructions.
+- **Alerts you choose:** notifications for your favourite cities only, a voice that reads the city names, a siren, and quiet hours at night.
+- **Real public shelters** in Tel Aviv-Yafo, Jerusalem and Haifa, with navigation. In other cities the points are examples and are marked that way.
+- **Keeps history on your device**, with search, comparison between days, and export to CSV or JSON.
+- **For everyone:** 14 languages, right to left where needed, high contrast, screen-reader support and reduced motion.
+- **Installs as an app** on a phone or a computer, and shows the last data when there is no connection.
+- **Never guesses a place.** An alert for an unknown place is listed as "unknown location" and is not put on the map.
 
-<p align="center"><img src="docs/screenshot.jpg" alt="Tzafir main screen: real-time alert map" width="800"></p>
+<details>
+<summary><b>Every feature</b></summary>
 
-> ⚠️ **This system is for information only and does not replace Home Front Command instructions.**
-
-> 🤖 This project is built with the help of AI and reviewed by the developer.
-
----
-
-## 🎯 What is it?
-
-A real-time web app that shows Home Front Command alerts on an interactive map. A Node.js proxy server with SSE, no external core dependencies, and a PWA that can be installed as an app.
-
-## 🚀 Quick start
-
-```bash
-git clone https://github.com/solvaris-studio/RedAlert.git tzafir
-cd tzafir
-node server.js
-# → http://localhost:3000
-```
-
-### With Docker
-
-```bash
-docker-compose up -d
-```
-
-### With optional extras
-
-```bash
-npm install                    # web-push (the Telegram bot has no dependencies, see below)
-ADMIN_PASS=secret node server.js
-```
-
----
-
-## ✨ Features (30+)
-
-### Map and visualization
+#### Map and visualization
 - 🗺️ **Interactive map**: Leaflet.js with dark/light tiles
 - 📍 **Animated markers**: pulsing red for active alerts, gray for history
 - 🧲 **Marker clustering**: automatic grouping when zoomed out
@@ -72,7 +45,7 @@ ADMIN_PASS=secret node server.js
 - 📍 **My location**: GPS plus distance in km from each alert
 - 🛰️ **Satellite view**: free Esri World Imagery layer (no API key), toggled with the 🛰️ button
 
-### Alerts and information
+#### Alerts and information
 - ⏱️ **Shelter time**: per locality (~57 built-in localities), based on Home Front Command data
 - ⏳ **Live countdown**: "23 seconds left" on every active alert
 - 🛡️ **Protection instructions**: a green panel with instructions and a central countdown
@@ -80,7 +53,7 @@ ADMIN_PASS=secret node server.js
 - 🔎 **Filter and search**: by region, alert type, time range, and free-text locality search
 - 📜 **History tab**: every alert saved in IndexedDB (not just the latest in memory), with a date range (today/yesterday/week/month/all) and search
 
-### Notifications
+#### Notifications
 - 🔔 **Push notifications**: system notifications (Browser Notification API)
 - 📡 **Web Push**: VAPID keys plus a Service Worker (with `npm i web-push`); ⭐ favorites are sent to the server and filter pushes automatically
 - 🗣️ **TTS voice announcement**: city names read aloud on alert, in any of the 14 supported languages; all new cities in the same batch are read in one announcement
@@ -89,12 +62,12 @@ ADMIN_PASS=secret node server.js
 - ⭐ **Favorite cities**: push only for the cities you choose
 - 📢 **Discord webhook**: sends an embed to a Discord channel for every new real alert (`DISCORD_WEBHOOK_URL`)
 
-### Statistics
+#### Statistics
 - 📊 **24-hour timeline**: a real-time Canvas chart
 - 📈 **Historical comparison**: today vs yesterday vs weekly average (IndexedDB)
 - 📥 **CSV/JSON export**: with a BOM so Hebrew opens correctly in Excel
 
-### Accessibility and multilingual
+#### Accessibility and multilingual
 - 🌐 **14 languages**: Hebrew, English, Arabic, Russian, Amharic, Tigrinya, Thai, Tagalog, Ukrainian, French, Spanish, Romanian, Hindi, Chinese, with automatic RTL/LTR (chosen for significant communities in Israel: immigrants, migrant workers and asylum seekers; the Amharic and Tigrinya translations are best-effort and should be verified by a native speaker)
 - 🕐 **Digital clock**: a 24-hour clock with seconds in the header
 - ♿ **ARIA**: roles, aria-live, sr-only, keyboard navigation
@@ -102,14 +75,14 @@ ADMIN_PASS=secret node server.js
 - 🎬 **Reduced motion**: honors `prefers-reduced-motion`
 - 🌙 **Auto dark mode**: `prefers-color-scheme` plus night-time detection
 
-### Mobile and PWA
+#### Mobile and PWA
 - 🆕 **"Updates" tab**: the latest changes inside the app itself, including a one-time "what's new" popup after each version update
 - 📱 **Bottom navigation**: a bottom navigation bar for mobile, with a bottom sheet
 - 📲 **PWA**: installable on mobile and desktop ("Add to home screen")
 - 🔄 **Service Worker**: network-first with cache fallback
 - 📵 **Offline**: automatic detection and loading from IndexedDB
 
-### Server and operations
+#### Server and operations
 - ⚡ **SSE**: Server-Sent Events, with polling fallback
 - 📦 **Gzip**: automatic compression for any content over 1KB
 - 🛡️ **CSP and security**: Content-Security-Policy, X-Frame-Options, rate limiting
@@ -119,9 +92,45 @@ ADMIN_PASS=secret node server.js
 - 📄 **File logging**: rotation at 10MB × 5 files
 - 💾 **IndexedDB**: local history that survives a refresh
 
----
+</details>
 
-## 📁 Project structure
+## Quick start
+
+You need [Node.js](https://nodejs.org/) 18 or newer. There is nothing to install and no key to ask for.
+
+```bash
+git clone https://github.com/solvaris-studio/RedAlert.git tzafir
+cd tzafir
+node server.js
+# → http://localhost:3000
+```
+
+Or with Docker: `docker-compose up -d`.
+
+**Run it on a computer or a server in Israel.** The Home Front Command refuses requests from data centers abroad, so a server there starts but gets no alerts, and the app says it is not connected.
+
+[The self-hosting guide](docs/SELF-HOSTING.md) covers phone notifications, HTTPS, a Telegram bot, Discord, embedding the map in a site, the API and every setting.
+
+## How it works
+
+```mermaid
+flowchart LR
+  OREF["Home Front Command<br/>alerts.json"] -->|polling every 2s| SRV["server.js"]
+  SRV -->|SSE /api/stream| CLIENT["index.html"]
+  SRV -->|REST /api/*| CLIENT
+  SRV --> STORE[("in-memory store<br/>up to 5000")]
+  STORE -.snapshot.-> SNAP[".store-snapshot.json"]
+  SRV -.optional.-> DISCORD["Discord webhook"]
+  SRV -.optional.-> PUSH["Web Push subscribers"]
+  SRV -.after 5 failures.-> FALLBACK["FALLBACK_ALERT_URL(S)"]
+  BOT["telegram-bot.js"] -->|independent polling| SRV
+  ADMIN["/admin dashboard"] -->|Basic Auth| SRV
+  CLIENT --> IDB[("IndexedDB<br/>long-term history")]
+  CLIENT --> MAP["Leaflet<br/>+ satellite/place names"]
+```
+
+<details>
+<summary><b>Project structure</b></summary>
 
 ```
 tzafir/
@@ -156,274 +165,10 @@ tzafir/
 
 > 🗺️ **Location accuracy:** an alert for a city that is not in the coordinate database (`lib.js` → `CITIES`) is **not placed at a random location on the map**. It appears in the list with an "unknown location" label. This is a safety app; a marker in the wrong place misleads more than a missing marker.
 
----
+</details>
 
-## 🏗️ Architecture
-
-```mermaid
-flowchart LR
-  OREF["Home Front Command<br/>alerts.json"] -->|polling every 2s| SRV["server.js"]
-  SRV -->|SSE /api/stream| CLIENT["index.html"]
-  SRV -->|REST /api/*| CLIENT
-  SRV --> STORE[("in-memory store<br/>up to 5000")]
-  STORE -.snapshot.-> SNAP[".store-snapshot.json"]
-  SRV -.optional.-> DISCORD["Discord webhook"]
-  SRV -.optional.-> PUSH["Web Push subscribers"]
-  SRV -.after 5 failures.-> FALLBACK["FALLBACK_ALERT_URL(S)"]
-  BOT["telegram-bot.js"] -->|independent polling| SRV
-  ADMIN["/admin dashboard"] -->|Basic Auth| SRV
-  CLIENT --> IDB[("IndexedDB<br/>long-term history")]
-  CLIENT --> MAP["Leaflet<br/>+ satellite/place names"]
-```
-
----
-
-## 🔌 API endpoints
-
-| Endpoint | Description |
-|---|---|
-| `GET /` | Main page (HTML) |
-| `GET /api/alerts` | Active alerts |
-| `GET /api/history?limit=200` | History |
-| `GET /api/stream` | Real-time SSE |
-| `GET /api/stats` | Statistics |
-| `GET /api/health` | Health check |
-| `GET /api/config` | Config available to the client (`shelters_url`, `web_push`) |
-| `GET /api/shelters/tel-aviv` | Real shelters in Tel Aviv-Yafo (proxy cached ~24h for the city's GIS layer) |
-| `GET /api/shelters/jerusalem` | Real shelters in Jerusalem (shelter number only, no address; proxy cached ~24h) |
-| `GET /api/shelters/haifa` | Real shelters and protected spaces in Haifa, with address and type (proxy cached ~24h) |
-| `POST /api/client-error` | Report a JS error from the client (`window.onerror`/`unhandledrejection`); written to `logs/client-errors.log`, not a full tracking service |
-| `GET /api/spec` | OpenAPI 3.0.3 spec (YAML) |
-| `GET /api/logs` | View the log |
-| `GET /api/v1/*` | Alias for every endpoint under `/api/*`; recommended for stable integrations |
-| `GET /api/oref/live` | Proxy to OREF |
-| `GET /api/oref/history` | History from OREF |
-| `GET /api/push/vapid-key` | VAPID public key |
-| `POST /api/push/subscribe` | Subscribe to Push |
-| `POST /api/push/unsubscribe` | Unsubscribe from Push |
-| `GET /admin` | Admin dashboard (basic auth) |
-| `GET /api/admin/metrics` | Detailed metrics (JSON) |
-| `GET /metrics` | Prometheus exposition (basic auth) |
-| `GET /manifest.json` | PWA manifest |
-| `GET /sw.js` | Service Worker |
-| `GET /icon.svg` / `/favicon.ico` | App icon |
-| `GET /embed.js` | Embed widget loader |
-
----
-
-## ⚙️ Environment variables
-
-| Variable | Default | Description |
-|---|---|---|
-| `PORT` | `3000` | Server port |
-| `ADMIN_USER` | `admin` | Admin username |
-| `ADMIN_PASS` | *(random)* | Admin password. If unset, the server **generates a strong password at startup** and prints it once to the log (it changes on every restart until you set a fixed value). |
-| `ADMIN_TOTP_SECRET` | (empty) | TOTP secret (base32) for optional 2FA on `/admin` and `/metrics`. When set, the Basic Auth password is `ADMIN_PASS` plus a 6-digit code from any compatible authenticator app. |
-| `FALLBACK_ALERT_URL` | (empty) | Alternative alert URL (single, legacy) |
-| `FALLBACK_ALERT_URLS` | (empty) | Comma-separated list of URLs, a sequence of mirrors. If the first fails 5 times the server rotates to the next |
-| `HEALTH_WEBHOOK` | (empty) | URL to POST to when the system is degraded |
-| `DISCORD_WEBHOOK_URL` | (empty) | Discord channel webhook (Channel Settings → Integrations → Webhooks in Discord). Sends an embed for every new real alert batch |
-| `OREF_URL_OVERRIDE` | (empty) | Replace the Home Front Command URL (tests only) |
-| `OREF_HIST_OVERRIDE` | (empty) | Replace the history URL (tests only) |
-| `DATA_DIR` | repo folder | Where runtime files are written (`logs/`, `.store-snapshot.json`, `.vapid-keys.json`, `.push-subs.json`). Tests point it at a temporary folder so they do not write fake alerts into your history |
-| `RATE_LIMIT_PER_MIN` | `120` | Requests-per-minute limit per IP (an override exists for E2E tests only) |
-| `SHELTERS_URL` | (empty) | External URL of a JSON file of real shelters (for example from your local authority's API). The client merges it if available; otherwise it falls back to ~34 illustrative examples |
-| `TELEGRAM_TOKEN` | (empty) | Telegram bot token |
-| `TELEGRAM_CHANNEL` | (empty) | Telegram channel ID |
-
-### ⚠️ About shelter data accuracy
-
-The built-in `SHELTERS_DEFAULT` (~34 points, one per major city, marked "example") is **illustrative only**: a rough city-center point, not a verified shelter address. We checked: **data.gov.il has no open, retrievable CKAN dataset** of public shelters (an official API query returns 0 results); the information exists as an internal GovMap layer with no documented, unified national API.
-
-**Update (2026-07 to 2026-08):** we have found three real sources so far:
-- **Tel Aviv-Yafo**: `gisn.tel-aviv.gov.il`, layer 592, ~374 shelters with real address, type and fitness status ([opendata.tel-aviv.gov.il](https://opendata.tel-aviv.gov.il/)).
-- **Jerusalem**: `jerusalem.datacity.org.il`, ~215 shelters (shelter number only, no address; this is all the official source publishes).
-- **Haifa**: `opendata.haifa.muni.il`, ~276 protection records (shelters plus protected spaces), with full address and type. It is the richest layer of the three.
-
-The app fetches and embeds all three automatically (`GET /api/shelters/{tel-aviv,jerusalem,haifa}`, cached 24 hours on the server) **only when `SHELTERS_URL` is not set**. They replace the generic examples for those cities with real markers. **All other cities are still illustrative only.** We also checked Rishon LeZion and Petah Tikva: neither has an open, retrievable GIS shelter layer (only a PDF or static page). Beer Sheva has a real catalog entry in ArcGIS Hub (`gis-beer-sheva.opendata.arcgis.com`, ~81 records), but the actual endpoint (`opendatagis.br7.org.il`) did not respond from here, probably because it is blocked outside Israel, so it is not connected yet. If your municipality has a similar open GIS layer (ArcGIS REST / WFS / CSV), you can point to it through `SHELTERS_URL` and get the same level of accuracy. In a safety app, false precision is more dangerous than no precision, so the distinction between "real" and "example" stays sharp and documented.
-
-### `SHELTERS_URL` format
-
-JSON with an array of objects: `[{lat: number, lng: number, n: string}, ...]`. `n` is the shelter name (truncated to 120 characters). Maximum 5000 items. The API is read once when the client loads and is exposed through `GET /api/config`. Example:
-
-```json
-[
-  {"lat": 32.0850, "lng": 34.7820, "n": "Dizengoff 99 shelter"},
-  {"lat": 31.7683, "lng": 35.2137, "n": "Jaffa 25 shelter"}
-]
-```
-
----
-
-## 🔗 Connecting to OREF
-
-The system connects to the Home Front Command's open API, **with no signup or keys required**:
-
-- **Endpoint:** `https://www.oref.org.il/WarningMessages/alert/alerts.json`
-- **Polling:** every 2 seconds
-- **Required headers:** Accept-Language: he, X-Requested-With: XMLHttpRequest, Referer
-- **Categories:** cat=1 rockets, cat=2 UAV, cat=3 earthquake, cat=6 tsunami
-
----
-
-## 🐳 Docker
-
-```bash
-# Build & Run
-docker-compose up -d
-
-# With environment variables
-ADMIN_PASS=mypass HEALTH_WEBHOOK=https://hooks.slack.com/xxx docker-compose up -d
-
-# Logs
-docker-compose logs -f
-```
-
----
-
-## ☁️ Deployment
-
-### Vercel (**no real alerts**)
-
-The repo is connected to Vercel through its GitHub integration (Import Project at [vercel.com/new](https://vercel.com/new), zero-config: Vercel detects `"framework":"node"` automatically, and there is no `vercel.json` in the repo). Every `git push` to `main` deploys to production; every branch/PR gets its own preview deployment with its own URL. There is no setup beyond the initial connection of the repo to the project in the Vercel dashboard. As of 2026-12-16 that deployment is disabled (HTTP 402), and the public demo is the GitHub Pages copy above.
-
-**⚠️ Known limitation (verified 2026-10-16)**: the Home Front Command (Akamai) returns "Access Denied" for requests from data centers outside Israel, and Vercel runs in Frankfurt/Washington. The server there **has never pulled a single alert** (`last_poll_ago: null` in `/api/health`). Up to v1.6.2 this was completely silent: `/api/health` returned `ok` and the app showed "connected" and "all quiet". From v1.6.4 `/api/health` returns `status: "degraded"` plus `upstream_ok: false`, and the client shows a warning banner. To receive real alerts you need to run the server from an Israeli IP address (a home computer, an Israeli VPS) and/or set `FALLBACK_ALERT_URL`.
-
-**Note**: the server is built as a single long-lived process (`http.createServer` plus `setInterval` polling every 2s, an in-memory store and long SSE connections on `/api/stream`), not a classic serverless architecture. It does run as a stable process on Vercel (`uptime` keeps rising), but if you hit problems specific to serverless (state resetting between invocations, timeouts on long SSE), this is the reason.
-
-### Fly.io (ready but not connected at the moment)
-
-The repo also includes [fly.toml](fly.toml) and [.github/workflows/deploy.yml](.github/workflows/deploy.yml), meant to deploy to Fly.io automatically on every push to `main`. **But this workflow has failed on every run so far** (`FLY_API_TOKEN` was never set as a GitHub secret, so `flyctl deploy` fails immediately with "no access token available"). `https://red-alert.fly.dev` is currently not available. The instructions below are still valid if you want to finish the setup yourself (or use it as an alternative or backup to Vercel); they were just never completed.
-
-### One-time setup (3 minutes)
-
-```bash
-# 1. Install the CLI + create an account (free, card verification without charge)
-curl -L https://fly.io/install.sh | sh     # macOS/Linux
-# or: iwr https://fly.io/install.ps1 -useb | iex   # Windows PowerShell
-flyctl auth signup
-
-# 2. Create the app on Fly (the name must be globally unique; edit fly.toml accordingly)
-flyctl apps create red-alert        # → https://red-alert.fly.dev
-
-# 3. Set secrets (not in fly.toml; these are encrypted)
-flyctl secrets set ADMIN_PASS="$(openssl rand -hex 16)"
-flyctl secrets set FALLBACK_ALERT_URLS=""    # optional
-flyctl secrets set HEALTH_WEBHOOK=""         # optional (Slack/Discord)
-
-# 4. Create a deploy token for GitHub Actions
-flyctl tokens create deploy -x 99999h
-# Copy the output.
-
-# 5. In GitHub: Settings → Secrets and variables → Actions → New repository secret
-#    Name:  FLY_API_TOKEN
-#    Value: <the token from step 4>
-
-# 6. First push
-git push origin main
-```
-
-If all 6 steps were completed correctly, the workflow will run in the Actions tab, build a Docker image from the `Dockerfile`, push it to Fly and verify `/api/health`, and the URL (`https://red-alert-<app-name>.fly.dev`, based on the name chosen in step 2) will come up. Check in the Actions tab that the run is actually green: a missing or wrong secret fails quietly from the user's point of view (the push itself succeeds, only the deploy fails).
-
-### Why Fly and not Render/Railway/Heroku?
-
-- **SSE works great**: long connections are not cut
-- **`auto_stop_machines = false`**: the VM does not sleep, so alerts are real time
-- **Automatic HTTPS**: Web Push requires it
-- **Frankfurt region**: ~80ms to Israel
-- **Free tier**: 3 small VMs + 160GB egress/month (enough for normal traffic)
-
-### Post-deploy hardening
-
-```bash
-# Increase memory for heavy loads (the default 256MB is enough up to ~500 SSE clients):
-flyctl scale memory 512
-
-# Deploy in several regions:
-flyctl regions add waw ams        # Warsaw + Amsterdam
-flyctl scale count 2 --region fra # 2 VMs in Frankfurt
-
-# Real-time monitoring:
-flyctl logs                       # streaming logs
-flyctl status                     # VM state + checks
-flyctl dashboard                  # opens the Fly UI
-```
-
-### Persistent volume (optional): keep VAPID keys across deploys
-
-Without a volume, VAPID keys are regenerated on every deploy, so old push subscribers are silently disconnected. For production, use:
-
-```bash
-flyctl volumes create alertmap_data --region fra --size 1
-# Edit fly.toml: uncomment the [mounts] block
-# Update server.js to write VAPID + push-subs to /app/data
-```
-
----
-
-## 🔒 HTTPS (required for Web Push)
-
-The browser **does not allow Web Push over HTTP** (except on `localhost`). For a public deployment, put a reverse proxy in front of the server on `:3000`.
-
-### Option 1: Caddy (easiest, automatic HTTPS)
-
-`Caddyfile`:
-```
-alertmap.example.com {
-  reverse_proxy localhost:3000 {
-    flush_interval -1   # essential for SSE: disables response buffering
-  }
-}
-```
-
-```bash
-caddy run --config Caddyfile
-```
-
-### Option 2: nginx + certbot
-
-`/etc/nginx/sites-enabled/alertmap`:
-```nginx
-server {
-  listen 443 ssl http2;
-  server_name alertmap.example.com;
-  ssl_certificate /etc/letsencrypt/live/alertmap.example.com/fullchain.pem;
-  ssl_certificate_key /etc/letsencrypt/live/alertmap.example.com/privkey.pem;
-
-  location / {
-    proxy_pass http://127.0.0.1:3000;
-    proxy_http_version 1.1;
-    proxy_set_header Connection "";
-    proxy_buffering off;            # essential for SSE
-    proxy_read_timeout 24h;         # SSE does not disconnect
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-  }
-}
-```
-
-```bash
-sudo certbot --nginx -d alertmap.example.com
-```
-
-### Option 3: Cloudflare Tunnel (no open port)
-
-```bash
-cloudflared tunnel --url http://localhost:3000
-```
-
----
-
-## 🤖 Telegram Bot
-
-```bash
-TELEGRAM_TOKEN=123:ABC TELEGRAM_CHANNEL=@my_channel node telegram-bot.js
-```
-
-No dependencies: it calls the Telegram Bot API (`sendMessage`) over raw `https`, so there is no `npm install` step.
-
----
-
-## 🧪 Tests + CI
+<details>
+<summary><b>Tests</b></summary>
 
 ```bash
 node test/unit.js           # node:test runner — 100+ unit tests (incl. full i18n key-parity)
@@ -439,97 +184,42 @@ CI in [.github/workflows/test.yml](.github/workflows/test.yml) runs unit + integ
 
 The ESLint config in [eslint.config.js](eslint.config.js) (flat config) is minimal and focuses on finding real bugs (`no-unused-vars`, `no-undef`, `no-redeclare`, `eqeqeq`); it deliberately ignores style because the code is intentionally dense.
 
----
+</details>
 
-## 📊 Prometheus / Observability
+Tzafir was called "Israel Alert Map" before. It is built with the help of AI and reviewed by the developer. The Amharic and Tigrinya texts in the app are best-effort and still need a native speaker's check.
 
-`GET /metrics` (admin-authed, exposition format 0.0.4) suits a Prometheus scraper. It reports:
-- `alertmap_uptime_seconds`, `alertmap_memory_rss_bytes`, `alertmap_memory_heap_used_bytes`
-- `alertmap_requests_total`, `alertmap_alerts_total`
-- `alertmap_oref_polls_total`, `alertmap_oref_errors_total`, `alertmap_oref_latency_ms`
-- `alertmap_active_alerts`, `alertmap_sse_clients`
-- `alertmap_push_subscribers`, `alertmap_push_sent_total`, `alertmap_push_errors_total`
-- `alertmap_fallback_active`
+## Contributing and security
 
-```yaml
-# prometheus.yml
-scrape_configs:
-  - job_name: alertmap
-    metrics_path: /metrics
-    basic_auth: { username: admin, password: 'changeme' }
-    static_configs: [{ targets: ['alertmap.internal:3000'] }]
-```
+- [CONTRIBUTING.md](.github/CONTRIBUTING.md): setup, tests and style. [ROADMAP.md](ROADMAP.md): what is planned. [CHANGELOG.md](CHANGELOG.md): what changed.
+- [SECURITY.md](.github/SECURITY.md): how to report a problem, and a checklist for a public server.
+
+## License
+
+[MIT](LICENSE). Data: [Home Front Command](https://www.oref.org.il/). Map: [Leaflet](https://leafletjs.com/) and [CARTO](https://carto.com/).
+
+<!-- solvaris-links:start -->
 
 ---
 
-## 🌐 Embed widget
+<p align="center">
+  <b>Made by Solvaris</b><br>
+  <a href="https://solvaris-website.pages.dev/projects/tzafir/">Project page</a> · <a href="https://solvaris-website.pages.dev/">More apps, games and extensions</a>
+</p>
 
-Embed on an external site in one line:
+<p align="center">
+  <a href="https://www.youtube.com/@solvaris-studio"><img src="https://img.shields.io/badge/YouTube-FF0000?logo=youtube&amp;logoColor=white" alt="YouTube"></a>
+  <a href="https://www.instagram.com/sol.varis/"><img src="https://img.shields.io/badge/Instagram-E4405F?logo=instagram&amp;logoColor=white" alt="Instagram"></a>
+  <a href="https://www.tiktok.com/@solvaris1"><img src="https://img.shields.io/badge/TikTok-000000?logo=tiktok&amp;logoColor=white" alt="TikTok"></a>
+</p>
 
-```html
-<script src="https://your-alertmap.example.com/embed.js"
-        data-lang="he"
-        data-city="חיפה"
-        data-theme="dark"
-        data-width="450px"
-        data-height="350px"></script>
-```
+<p align="center">
+  This project is free. If it helps you, you can support its development:
+</p>
 
-The script injects an `<iframe>` with `?embed=1`: a minimal mode with no header/sidebar/mobile nav and a full map. The client detects the flag in the URL and applies an `html.embed` class.
+<p align="center">
+  <a href="https://ko-fi.com/solvaris1"><img src="https://img.shields.io/badge/Ko--fi-FF5E5B?logo=kofi&amp;logoColor=white" alt="Ko-fi"></a>
+  <a href="https://buymeacoffee.com/solvaris"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&amp;logoColor=black" alt="Buy Me a Coffee"></a>
+  <a href="https://www.patreon.com/c/Solvaris"><img src="https://img.shields.io/badge/Patreon-FF424D?logo=patreon&amp;logoColor=white" alt="Patreon"></a>
+</p>
 
----
-
-## 🔗 Shareable URLs
-
-State is synced to the URL in real time with `history.replaceState`. You can copy the current link to share it:
-
-| Parameter | Example | Action |
-|---|---|---|
-| `?lang=` | `?lang=en` | Language, one of 14 (he/en/ar/ru/am/ti/th/tl/uk/fr/es/ro/hi/zh) |
-| `?theme=` | `?theme=light` | Theme |
-| `?city=` | `?city=שדרות` | flyTo a city on load |
-| `?embed=1` | `?embed=1` | Reduced iframe mode |
-
-The 🔗 button in the "About" tab uses `navigator.share` or the clipboard.
-
----
-
-## 💛 Support the project
-
-The project is free and open source. If it helps you, you can support it in one of the following ways to cover servers and development:
-
-- **[☕ ko-fi.com/solvaris1](https://ko-fi.com/solvaris1)**
-- **[🍵 buymeacoffee.com/solvaris](https://buymeacoffee.com/solvaris)**
-- **[💛 patreon.com/c/Solvaris](https://www.patreon.com/c/Solvaris)**
-
-Donation buttons also appear in every tab of the app (the full card, bilingual, in the "About" tab). To change the links, edit `DONATE_LINKS` in [index.html](index.html) (an empty array hides the card entirely).
-
----
-
-## 🔒 Security
-
-See [SECURITY.md](.github/SECURITY.md): vulnerability reporting procedure, a hardening checklist for public deployment, and deliberate design decisions (open CORS, CSP with `unsafe-inline`).
-
----
-
-## 🤝 Contributing
-
-PRs are welcome! See [CONTRIBUTING.md](.github/CONTRIBUTING.md): development environment setup, running tests, style conventions, and issue/PR templates. Change history is in [CHANGELOG.md](CHANGELOG.md).
-
----
-
-## 📜 License
-
-[MIT](LICENSE): free to use.
-
----
-
-<div align="center">
-
-**Data: [Home Front Command](https://www.oref.org.il/) | Map: [Leaflet](https://leafletjs.com/) + [CARTO](https://carto.com/)**
-
-⚠️ Always follow the instructions of the official security authorities
-
-</div>
-
-Made by Solvaris · [More games, extensions and tools](https://solvaris-website.pages.dev)
+<!-- solvaris-links:end -->
